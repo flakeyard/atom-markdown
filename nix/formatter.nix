@@ -3,26 +3,8 @@
 # the configuration that the project chose by --config (FY-0037) and still
 # reads .editorconfig, whose values the chosen file overrides, .prettierignore
 # and .gitignore.
-{
-  root,
-  chosen,
-  shared,
-}:
-{ lib, self, ... }:
-let
-  # The standard names and the forms that prettier ignores with --config,
-  # from lib-atom, which atom-data-formats also takes (FY-0040).
-  config' = chosen (
-    {
-      tool = "prettier";
-      default = root + "/config/prettier.json";
-    }
-    // shared.prettier {
-      inherit lib;
-      project = self.outPath;
-    }
-  );
-in
+{ configs }:
+{ lib, ... }:
 {
   _file = ./formatter.nix;
 
@@ -40,7 +22,7 @@ in
       # programs.prettier.settings is set.
       treefmt.settings.formatter.prettier.options = [
         "--config"
-        "${config'.file}"
+        "${configs.prettier.file}"
       ];
     };
 }
