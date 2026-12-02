@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/flakeyard/atom-markdown/compare/v0.1.3...v0.2.0) (2026-12-02)
+
+
+### Features
+
+* expose tool config paths for FY-0044 ([#53](https://github.com/flakeyard/atom-markdown/issues/53)) ([49233a7](https://github.com/flakeyard/atom-markdown/commit/49233a7ca3f7746e16921f49bee6a5fd79a6090e))
+
 ## [0.1.3](https://github.com/flakeyard/atom-markdown/compare/v0.1.2...v0.1.3) (2026-12-02)
 
 
