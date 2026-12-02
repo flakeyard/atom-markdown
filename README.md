@@ -199,7 +199,10 @@ defines at plain priority. Setting
     `checks.treefmt`;
   - `apps.markdown-links`: the app below;
   - `devShells.flakeyard-markdown`: prettier, markdownlint-cli and lychee, which
-    atom-workspace joins into `devShells.default`.
+    atom-workspace joins into `devShells.default`, with
+    `passthru.flakeyard.toolConfigs` listing the dedicated configuration and
+    ignore paths of prettier, markdownlint and lychee relative to the root
+    ([FY-0044][fy-0044]).
 
 Supported systems are `x86_64-linux` and `aarch64-linux`.
 
@@ -296,8 +299,11 @@ imports the atom as consumers do, with [atom-data-formats][atom-data-formats],
 - `test-markdownlint-merge`: a discovered `.markdownlint.yaml`, a
   `~/.markdownlintrc` and `markdownlint_*` variables do not change the findings
   of the default;
-- `test-workspace`: the formatter, the check, the shell and the app with
-  atom-workspace;
+- `test-workspace`: the formatter, the check, the shell (including
+  `passthru.flakeyard.toolConfigs`) and the app with atom-workspace;
+- `test-forbid-tool-configs`: end-to-end enforcement of
+  `passthru.flakeyard.toolConfigs` with `workspace.forbidToolConfigs = true` in
+  atom-workspace ([FY-0044][fy-0044]);
 - `test-follows`: the error for a missing `follows` of either input;
 - `test-next-major`: the warning of the next major version.
 
@@ -362,6 +368,8 @@ not released yet ([FY-0038][fy-0038]).
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0038-roll-out-the-atoms.md
 [fy-0040]:
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0040-share-code-through-lib-repositories.md
+[fy-0044]:
+  https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0044-forbid-tool-configs-in-atom-workspace.md
 [lib-atom]: https://github.com/flakeyard/lib-atom
 [ly]: config/lychee.toml
 [ml]: config/markdownlint.json

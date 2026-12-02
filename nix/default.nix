@@ -26,11 +26,10 @@ let
       atom = "atom-markdown";
       inherit root;
     };
-  # The configuration file that the project chose for a tool (FY-0037), with
-  # the arguments tool, default, names and unsupported of lib-atom's config.
-  chosen = shared.config {
-    inherit lib;
-    atom = "atom-markdown";
+  # The configuration file that each tool gets (FY-0037) and the paths
+  # exported via passthru.flakeyard.toolConfigs (FY-0044).
+  configs = import ./configs.nix {
+    inherit lib root shared;
     project = self.outPath;
   };
 in
@@ -40,13 +39,13 @@ in
   imports = [
     (upstream "treefmt-nix" atomInputs.treefmt-nix.flakeModule)
     (upstream "git-hooks" atomInputs.git-hooks.flakeModule)
-    (import ./formatter.nix { inherit root chosen shared; })
-    (import ./hooks.nix { inherit root chosen; })
+    (import ./formatter.nix { inherit configs; })
+    (import ./hooks.nix { inherit configs; })
     (import ./checks.nix {
       inherit (atomInputs) git-hooks;
       inherit warning;
     })
     ./apps.nix
-    (import ./shell.nix { inherit warning; })
+    (import ./shell.nix { inherit configs warning; })
   ];
 }

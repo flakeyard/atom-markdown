@@ -1,6 +1,7 @@
 # devShells.flakeyard-markdown: the tools of the domain for people
-# (FY-0017); atom-workspace joins it into devShells.default.
-{ warning }:
+# (FY-0017); atom-workspace joins it into devShells.default and reads
+# passthru.flakeyard.toolConfigs (FY-0044).
+{ configs, warning }:
 {
   _file = ./shell.nix;
 
@@ -17,6 +18,8 @@
             hooks.markdownlint.package
             hooks.lychee.package
           ];
+          passthru.flakeyard.toolConfigs =
+            configs.prettier.paths ++ configs.markdownlint.paths ++ configs.lychee.paths;
         }
       );
     };
