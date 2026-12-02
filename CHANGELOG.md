@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/flakeyard/atom-markdown/compare/v0.1.2...v0.1.3) (2026-12-02)
+
+
+### Bug Fixes
+
+* switch nixpkgs to nixos-26.11 and update markdownlint config ([#48](https://github.com/flakeyard/atom-markdown/issues/48)) ([379f2d5](https://github.com/flakeyard/atom-markdown/commit/379f2d5896a94e04a324187b1362234a77970fe7))
+
 ## [0.1.2](https://github.com/flakeyard/atom-markdown/compare/v0.1.1...v0.1.2) (2026-11-19)
 
 
