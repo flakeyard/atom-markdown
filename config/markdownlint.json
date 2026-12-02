@@ -165,6 +165,7 @@
   "MD022": {
     "enabled": true,
     "severity": "error",
+    "include_front_matter": false,
     "lines_above": 1,
     "lines_below": 1
   },
